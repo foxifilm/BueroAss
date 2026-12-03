@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bueroass-offline-v2';
+const CACHE_NAME = 'bueroass-offline-v3';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -7,11 +7,14 @@ const FILES_TO_CACHE = [
   './laden.html',
   './lehrer.html',
   './style.css',
+  './manifest.json',
+  './icon.png',
   './Gemini_Generated_Image_js4lnvjs4lnvjs4l.jpeg',
   './Sterne.jpeg'
 ];
 
 self.addEventListener('install', (e) => {
+  self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
   );
