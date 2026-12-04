@@ -128,13 +128,32 @@ p, span, div, label, input, button, a {
     padding: 14px 18px !important;
   }
 }
-/* Handy-Fix: Eingabeleiste auf Startseite sauber im Bildschirm halten */
+/* Handy-Fix: Untere Eingabeleiste (cmd-input & mic-btn) sauber kürzen */
 @media screen and (max-width: 600px) {
-  input[type="text"],
-  textarea {
-    min-width: 0 !important;
-    max-width: 100% !important;
+  form:has(#cmd-input),
+  div:has(> #cmd-input) {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
     box-sizing: border-box !important;
+    padding: 8px !important;
+    gap: 6px !important;
+  }
+
+  #cmd-input {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    font-size: 14px !important;
+    padding: 8px 10px !important;
+  }
+
+  #mic-btn,
+  form:has(#cmd-input) button {
+    flex-shrink: 0 !important;
+    padding: 8px 10px !important;
+    font-size: 14px !important;
   }
 }
 
