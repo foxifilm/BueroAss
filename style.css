@@ -128,4 +128,13 @@ p, span, div, label, input, button, a {
     padding: 14px 18px !important;
   }
 }
+/* Handy-Fix: Eingabeleiste auf Startseite sauber im Bildschirm halten */
+@media screen and (max-width: 600px) {
+  input[type="text"],
+  textarea {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
 
